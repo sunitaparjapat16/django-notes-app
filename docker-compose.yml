@@ -1,3 +1,4 @@
+# Testing GitHub Webhook - checking automatic Jenkins pipeline trigger
 version: "3.8"
 
 services:
