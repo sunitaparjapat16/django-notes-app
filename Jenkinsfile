@@ -1,29 +1,44 @@
-@Library('Shared')_
-pipeline{
-    agent { label 'dev-server'}
-    
-    stages{
-        stage("Code clone"){
+@Library('shared') _
+pipeline {
+    agent { label "sunita" }
+     
+    stages {
+        stage("hello"){
             steps{
-                sh "whoami"
-            clone("https://github.com/LondheShubham153/django-notes-app.git","main")
+                script{
+                    hello()
+                }
             }
         }
-        stage("Code Build"){
-            steps{
-            dockerbuild("notes-app","latest")
+        stage("Code") {
+            steps {
+                script{
+                clone("https://github.com/sunitaparjapat16/django-notes-app.git", "main")
+                }
+            }   
+        }
+
+        stage("Build") {
+            steps {
+                script{
+                Docker_build("notes-app","latest","sunitaparjapat977")
+                }
+            }  
+        }
+
+        stage("Push to Docker Hub") {
+            steps {
+                   script{_
+                    Docker_build("notes-app","latest","sunitaparjapat977")
+                   }
             }
         }
-        stage("Push to DockerHub"){
-            steps{
-                dockerpush("dockerHubCreds","notes-app","latest")
+
+        stage("Deploy") {
+            steps {
+                echo "This is deploying the code"
+                sh "docker compose up -d"
             }
         }
-        stage("Deploy"){
-            steps{
-                deploy()
-            }
-        }
-        
     }
 }
